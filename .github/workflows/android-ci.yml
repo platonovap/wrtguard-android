@@ -70,7 +70,7 @@ jobs:
           path: release-apks
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@c06d11637e28a56d02fb2f45c6782a3b3b9f5b5d # v2.0.8
+        uses: softprops/action-gh-release@c062e08bd532815e2082a85e87e3ef29c3e6d191 # v2.0.8
         with:
           files: release-apks/*.apk
           generate_release_notes: true
