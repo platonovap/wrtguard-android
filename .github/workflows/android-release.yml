@@ -3,13 +3,49 @@ name: Android Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (e.g. v1.0.0)
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
+  resolve-tag:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.validate.outputs.tag }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Validate release tag
+        id: validate
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [[ "$RELEASE_TAG" != v* ]] || ! git check-ref-format "refs/tags/$RELEASE_TAG"; then
+            echo "::error::Release tag must be a valid tag starting with v"
+            exit 1
+          fi
+          printf 'tag=%s\n' "$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ steps.validate.outputs.tag }}
+          persist-credentials: false
+
+      - name: Resolve release commit
+        id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   test-and-build:
+    needs: resolve-tag
     uses: ./.github/workflows/android-ci.yml
+    with:
+      ref: ${{ needs.resolve-tag.outputs.sha }}
     secrets:
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
       WRTGUARD_KEYSTORE_PATH: ${{ secrets.WRTGUARD_KEYSTORE_PATH }}
@@ -18,12 +54,27 @@ jobs:
       WRTGUARD_KEY_PASSWORD: ${{ secrets.WRTGUARD_KEY_PASSWORD }}
 
   release:
-    needs: test-and-build
+    needs: [resolve-tag, test-and-build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
 
     steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ needs.resolve-tag.outputs.tag }}
+          persist-credentials: false
+
+      - name: Verify release tag
+        env:
+          EXPECTED_SHA: ${{ needs.resolve-tag.outputs.sha }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$EXPECTED_SHA" ]; then
+            echo "::error::Release tag moved after the build started"
+            exit 1
+          fi
+
       - name: Download release APK
         uses: actions/download-artifact@v4
         with:
@@ -33,5 +84,7 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@c062e08bd532815e2082a85e87e3ef29c3e6d191 # v2.0.8
         with:
+          tag_name: ${{ needs.resolve-tag.outputs.tag }}
+          target_commitish: ${{ needs.resolve-tag.outputs.sha }}
           files: release-apks/*.apk
           generate_release_notes: true
