@@ -44,3 +44,7 @@ Official Android remote-control client for **WrtGuard** parental control on **Op
 ```
 
 Minimum SDK: Android 8.0 (API 26). Target SDK: API 36.
+
+## CI and releases
+
+Pushes to `main` and pull requests run Android CI. Pushing a `v*` tag runs a separate release workflow, which runs the same tests and build before publishing the APK to GitHub Releases. The tagged commit must contain both workflows.

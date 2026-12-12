@@ -1,0 +1,37 @@
+name: Android Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    uses: ./.github/workflows/android-ci.yml
+    secrets:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      WRTGUARD_KEYSTORE_PATH: ${{ secrets.WRTGUARD_KEYSTORE_PATH }}
+      WRTGUARD_KEYSTORE_PASSWORD: ${{ secrets.WRTGUARD_KEYSTORE_PASSWORD }}
+      WRTGUARD_KEY_ALIAS: ${{ secrets.WRTGUARD_KEY_ALIAS }}
+      WRTGUARD_KEY_PASSWORD: ${{ secrets.WRTGUARD_KEY_PASSWORD }}
+
+  release:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download release APK
+        uses: actions/download-artifact@v4
+        with:
+          name: wrtguard-android-release-apk
+          path: release-apks
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@c062e08bd532815e2082a85e87e3ef29c3e6d191 # v2.0.8
+        with:
+          files: release-apks/*.apk
+          generate_release_notes: true
