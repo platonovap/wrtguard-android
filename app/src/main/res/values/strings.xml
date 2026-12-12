@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WrtGuard</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Devices</string>
+    <string name="nav_rules">Rules</string>
+    <string name="nav_stats">Statistics</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="add">Add</string>
+    <string name="apply">Apply</string>
+    <string name="close">Close</string>
+    <string name="retry">Retry</string>
+    <string name="refresh">Refresh</string>
+    <string name="search">Search</string>
+    <string name="confirm">Confirm</string>
+    <string name="back">Back</string>
+    <string name="loading">Loading…</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="minutes_short">m</string>
+    <string name="hours_short">h</string>
+    <string name="seconds_short">s</string>
+
+    <!-- Connection / Auth -->
+    <string name="connect_title">Connect to Router</string>
+    <string name="connect_subtitle">Configure connection to WrtGuard on your OpenWrt router</string>
+    <string name="profile_name">Profile name</string>
+    <string name="profile_name_default">Home</string>
+    <string name="router_host">Router address (IP or domain)</string>
+    <string name="router_port">Port</string>
+    <string name="protocol">Protocol</string>
+    <string name="protocol_http">HTTP</string>
+    <string name="protocol_https">HTTPS</string>
+    <string name="auth_mode">Authentication</string>
+    <string name="auth_mode_login">OpenWrt Login &amp; Password</string>
+    <string name="auth_mode_token">API Token</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="api_token">API Token</string>
+    <string name="trust_self_signed">Trust self-signed HTTPS certificate</string>
+    <string name="test_connection">Test Connection</string>
+    <string name="save_and_connect">Connect &amp; Save</string>
+    <string name="connection_ok">Connected: WrtGuard v%1$s • OpenWrt %2$s (%3$s)</string>
+    <string name="connection_testing">Checking connection…</string>
+    <string name="untrusted_cert_title">Untrusted Router Certificate</string>
+    <string name="untrusted_cert_body">The router presented a self-signed or untrusted SSL certificate.\n\nSubject: %1$s\nSHA-256: %2$s\n\nDo you trust this router certificate?</string>
+    <string name="trust_cert_action">Trust Certificate</string>
+
+    <!-- Offline & Errors -->
+    <string name="offline_banner">Router unreachable or offline. Check Wi-Fi and address.</string>
+    <string name="error_unauthorized">Authentication failed. Check password or API token.</string>
+    <string name="error_api_disabled">HTTP API is disabled in WrtGuard settings on router.</string>
+    <string name="error_timeout">Connection timed out.</string>
+    <string name="error_network">Network error: %1$s</string>
+    <string name="error_invalid_host">Enter a valid IP address or domain</string>
+    <string name="error_invalid_port">Port must be between 1 and 65535</string>
+    <string name="error_empty_credentials">Enter password or API token</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">WrtGuard</string>
+    <string name="filter_all">All</string>
+    <string name="filter_controlled">Controlled</string>
+    <string name="filter_blocked">Blocked</string>
+    <string name="filter_online">Online</string>
+    <string name="search_devices_hint">Search by name, IP or MAC…</string>
+    <string name="no_devices">No devices discovered yet</string>
+    <string name="online_label">Online</string>
+    <string name="offline_label">Offline</string>
+    <string name="status_allowed">Active</string>
+    <string name="status_active_blocked">Blocked</string>
+    <string name="status_schedule_blocked">Schedule block</string>
+    <string name="status_quota_exceeded">Limit reached</string>
+    <string name="status_bonus">Bonus +%1$d min</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_disabled">Disabled</string>
+    <string name="status_emergency">Emergency block</string>
+    <string name="status_uncontrolled">No rules</string>
+    <string name="quota_progress">Used %1$s / Left %2$s</string>
+    <string name="quota_used_only">Used today: %1$s (no daily limit)</string>
+    <string name="bonus_remaining">Bonus left: %1$s</string>
+    <string name="bonus_30m">+30m</string>
+    <string name="bonus_1h">+1h</string>
+    <string name="bonus_custom">Custom…</string>
+    <string name="bonus_dialog_title">Grant Bonus Time</string>
+    <string name="bonus_minutes_label">Minutes (1–1440)</string>
+    <string name="bonus_granted">Bonus +%1$d min granted</string>
+    <string name="emergency_block_action">Emergency block</string>
+    <string name="emergency_unblock_action">Lift block</string>
+    <string name="pause_rules_action">Pause</string>
+    <string name="resume_rules_action">Resume</string>
+    <string name="add_rule_for_device">Add rule</string>
+    <string name="apply_preset_for_device">Apply preset</string>
+    <string name="summary_controlled">%1$d controlled</string>
+    <string name="summary_online">%1$d online</string>
+    <string name="summary_blocked">%1$d blocked</string>
+    <string name="device_rules_count">%1$d rule(s)</string>
+
+    <!-- Rules & Presets & Groups -->
+    <string name="tab_rules">Rules</string>
+    <string name="tab_presets">Presets</string>
+    <string name="tab_groups">Groups</string>
+    <string name="new_rule">New Rule</string>
+    <string name="edit_rule">Edit Rule</string>
+    <string name="no_rules">No rules created yet</string>
+    <string name="rule_name">Rule name</string>
+    <string name="rule_enabled">Rule enabled</string>
+    <string name="target_type">Target type</string>
+    <string name="target_hostname">Device name</string>
+    <string name="target_mac">MAC address</string>
+    <string name="target_ip">IP / CIDR</string>
+    <string name="target_group">Device group</string>
+    <string name="select_targets">Select devices or enter manually</string>
+    <string name="manual_target_hint">Add hostname, MAC, or IP…</string>
+    <string name="rule_type">Rule type</string>
+    <string name="rule_type_full">All Internet</string>
+    <string name="rule_type_preset">Preset</string>
+    <string name="rule_type_domain">Domains &amp; URLs</string>
+    <string name="rule_type_regex">Regular Expressions</string>
+    <string name="rule_type_ip_port">IP / CIDR &amp; Ports</string>
+    <string name="domains_hint">Domains or URLs (e.g. youtube.com or https://tiktok.com)</string>
+    <string name="regexes_hint">Regex patterns (e.g. ^(.*\\.)?roblox\\.com$)</string>
+    <string name="ips_hint">IP or CIDR (e.g. 91.108.4.0/22)</string>
+    <string name="ports_hint">Ports (e.g. 443, tcp/8080, udp/50000-50100)</string>
+    <string name="select_presets">Included presets</string>
+    <string name="schedules_title">Blocking Schedules</string>
+    <string name="add_schedule">Add time window</string>
+    <string name="schedule_days">Days of week</string>
+    <string name="schedule_start">Start</string>
+    <string name="schedule_end">End</string>
+    <string name="daily_limit_title">Daily Time Limit</string>
+    <string name="daily_limit_hours">Hours</string>
+    <string name="daily_limit_minutes">Minutes</string>
+    <string name="daily_limit_unlimited">0 = No daily limit</string>
+    <string name="anti_bypass_title">Anti-Bypass Protection</string>
+    <string name="block_doh">Block DNS-over-HTTPS (DoH)</string>
+    <string name="block_dot">Block DNS-over-TLS (DoT)</string>
+    <string name="quic_policy">QUIC (UDP 443) blocking</string>
+    <string name="quic_blocked">Blocked resources only</string>
+    <string name="quic_all">All QUIC for target</string>
+    <string name="quic_off">Disabled</string>
+    <string name="delete_rule_confirm_title">Delete Rule?</string>
+    <string name="delete_rule_confirm_msg">Delete rule \"%1$s\"? Changes apply to router firewall immediately.</string>
+    <string name="rule_saved">Rule saved</string>
+    <string name="rule_deleted">Rule deleted</string>
+
+    <!-- Validation Errors -->
+    <string name="val_rule_name">Rule name must be 1–80 characters</string>
+    <string name="val_empty_targets">Select or enter at least one target</string>
+    <string name="val_invalid_mac">Invalid MAC address: %1$s</string>
+    <string name="val_invalid_ip">Invalid IP or CIDR: %1$s</string>
+    <string name="val_invalid_domain">Invalid domain or URL: %1$s</string>
+    <string name="val_invalid_regex">Invalid regex syntax: %1$s</string>
+    <string name="val_redos_regex">Unsafe regex (ReDoS risk / nested quantifiers): %1$s</string>
+    <string name="val_invalid_port">Invalid port spec: %1$s</string>
+    <string name="val_empty_content">Add at least one domain, regex, IP/port, or preset</string>
+    <string name="val_schedule_days">Select at least one day</string>
+    <string name="val_schedule_equal">Start and end time cannot be equal</string>
+    <string name="val_schedule_overlap">Schedule intervals overlap</string>
+    <string name="val_daily_limit">Daily limit must be 0–1440 minutes</string>
+
+    <!-- Presets & Groups -->
+    <string name="preset_categories">Categories</string>
+    <string name="preset_scenarios">Ready Scenarios (1-Tap)</string>
+    <string name="preset_custom">Custom Presets</string>
+    <string name="apply_to_device">Apply to Device</string>
+    <string name="preset_applied">Preset applied</string>
+    <string name="create_preset">Create Custom Preset</string>
+    <string name="edit_preset">Edit Preset</string>
+    <string name="preset_name_ru">Title (RU)</string>
+    <string name="preset_name_en">Title (EN)</string>
+    <string name="preset_desc_ru">Description (RU)</string>
+    <string name="preset_desc_en">Description (EN)</string>
+    <string name="new_group">New Group</string>
+    <string name="group_name">Group name</string>
+    <string name="group_members">Group members</string>
+    <string name="no_groups">No device groups created</string>
+    <string name="group_saved">Group saved</string>
+    <string name="group_deleted">Group deleted</string>
+
+    <!-- Days of week -->
+    <string name="day_1">Mon</string>
+    <string name="day_2">Tue</string>
+    <string name="day_3">Wed</string>
+    <string name="day_4">Thu</string>
+    <string name="day_5">Fri</string>
+    <string name="day_6">Sat</string>
+    <string name="day_7">Sun</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Usage Statistics</string>
+    <string name="stats_today">Today</string>
+    <string name="stats_yesterday">Yesterday</string>
+    <string name="stats_7days">7 days</string>
+    <string name="stats_all_time">All</string>
+    <string name="stats_custom_dates">Custom</string>
+    <string name="stats_total">Total time: %1$s</string>
+    <string name="stats_by_service">By Service</string>
+    <string name="stats_by_device">By Device</string>
+    <string name="stats_activity_log">Activity Log</string>
+    <string name="stats_empty">No usage statistics for selected period</string>
+    <string name="stats_clear">Clear Statistics</string>
+    <string name="stats_clear_all">Clear all statistics</string>
+    <string name="stats_clear_device">Clear for device</string>
+    <string name="stats_clear_older">Clear older than N days</string>
+    <string name="stats_reset_quotas">Also reset today\'s time quotas</string>
+    <string name="stats_days_label">Days to keep</string>
+    <string name="stats_cleared">Statistics cleared</string>
+    <string name="stats_device_filter">Device: %1$s</string>
+    <string name="all_devices">All devices</string>
+
+    <!-- Settings & Updates -->
+    <string name="settings_title">Settings</string>
+    <string name="section_router_profile">Router Profiles</string>
+    <string name="active_router">Active router</string>
+    <string name="add_router">Add Router</string>
+    <string name="edit_router">Edit Connection</string>
+    <string name="delete_router">Remove Profile</string>
+    <string name="router_env_status">Router Environment</string>
+    <string name="env_openwrt">OpenWrt %1$s (%2$s, %3$s)</string>
+    <string name="env_wrtguard_ver">WrtGuard v%1$s</string>
+    <string name="env_fw4_ok">nftables / fw4 active</string>
+    <string name="env_forkop_detected">forkop detected (priority compatible)</string>
+    <string name="env_dnsmasq_ok">dnsmasq nftset active</string>
+    <string name="env_dnsmasq_warn">dnsmasq-full with nftset not detected</string>
+
+    <string name="section_app_prefs">App Preferences</string>
+    <string name="app_language">Language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_en">English</string>
+    <string name="app_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="auto_refresh_interval">Auto-refresh interval</string>
+    <string name="interval_off">Off</string>
+    <string name="interval_sec">%1$d sec</string>
+
+    <string name="section_router_settings">Router WrtGuard Settings</string>
+    <string name="setting_global_enabled">Parental control active</string>
+    <string name="setting_dns_intercept">Intercept LAN DNS (port 53)</string>
+    <string name="setting_forkop_compat">forkop compatibility mode</string>
+    <string name="setting_retention_days">Stats retention (days)</string>
+    <string name="router_settings_saved">Router settings saved</string>
+
+    <string name="section_updates">Updates</string>
+    <string name="update_source">Update source</string>
+    <string name="update_direct">Direct GitHub</string>
+    <string name="update_mirror">Mirror (gh-proxy)</string>
+    <string name="update_proxy">HTTP / SOCKS5 Proxy</string>
+    <string name="mirror_url_label">Mirror URL</string>
+    <string name="proxy_url_label">Proxy URL (e.g. socks5h://127.0.0.1:1080)</string>
+    <string name="check_router_update">Check Router Update</string>
+    <string name="apply_router_update">Update WrtGuard on Router</string>
+    <string name="router_up_to_date">Router is up to date (v%1$s)</string>
+    <string name="router_update_available">Update available: v%1$s → v%2$s</string>
+    <string name="router_update_started">Update started in background. Log: %1$s</string>
+
+    <string name="check_app_update">Check Android App Update</string>
+    <string name="app_version_info">App version: v%1$s</string>
+    <string name="app_up_to_date">Android app is up to date (v%1$s)</string>
+    <string name="app_update_available">New Android release: v%1$s</string>
+    <string name="open_release_page">Download APK</string>
+</resources>

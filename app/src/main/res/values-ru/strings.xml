@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WrtGuard</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Устройства</string>
+    <string name="nav_rules">Правила</string>
+    <string name="nav_stats">Статистика</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Common -->
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
+    <string name="edit">Изменить</string>
+    <string name="add">Добавить</string>
+    <string name="apply">Применить</string>
+    <string name="close">Закрыть</string>
+    <string name="retry">Повторить</string>
+    <string name="refresh">Обновить</string>
+    <string name="search">Поиск</string>
+    <string name="confirm">Подтвердить</string>
+    <string name="back">Назад</string>
+    <string name="loading">Загрузка…</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="minutes_short">м</string>
+    <string name="hours_short">ч</string>
+    <string name="seconds_short">с</string>
+
+    <!-- Connection / Auth -->
+    <string name="connect_title">Подключение к роутеру</string>
+    <string name="connect_subtitle">Настройте подключение к WrtGuard на вашем роутере OpenWrt</string>
+    <string name="profile_name">Название профиля</string>
+    <string name="profile_name_default">Дом</string>
+    <string name="router_host">Адрес роутера (IP или домен)</string>
+    <string name="router_port">Порт</string>
+    <string name="protocol">Протокол</string>
+    <string name="protocol_http">HTTP</string>
+    <string name="protocol_https">HTTPS</string>
+    <string name="auth_mode">Аутентификация</string>
+    <string name="auth_mode_login">Логин и пароль OpenWrt</string>
+    <string name="auth_mode_token">API-токен</string>
+    <string name="username">Логин</string>
+    <string name="password">Пароль</string>
+    <string name="api_token">API-токен</string>
+    <string name="trust_self_signed">Доверять самоподписанному сертификату HTTPS</string>
+    <string name="test_connection">Проверить подключение</string>
+    <string name="save_and_connect">Подключить и сохранить</string>
+    <string name="connection_ok">Подключено: WrtGuard v%1$s • OpenWrt %2$s (%3$s)</string>
+    <string name="connection_testing">Проверка подключения…</string>
+    <string name="untrusted_cert_title">Недоверенный сертификат роутера</string>
+    <string name="untrusted_cert_body">Роутер предъявил самоподписанный или недоверенный SSL-сертификат.\n\nСубъект: %1$s\nSHA-256: %2$s\n\nДоверять этому сертификату?</string>
+    <string name="trust_cert_action">Доверять сертификату</string>
+
+    <!-- Offline & Errors -->
+    <string name="offline_banner">Роутер недоступен. Проверьте Wi-Fi и адрес подключения.</string>
+    <string name="error_unauthorized">Ошибка авторизации. Проверьте пароль или API-токен.</string>
+    <string name="error_api_disabled">HTTP API отключен в настройках WrtGuard на роутере.</string>
+    <string name="error_timeout">Превышено время ожидания ответа от роутера.</string>
+    <string name="error_network">Ошибка сети: %1$s</string>
+    <string name="error_invalid_host">Укажите корректный IP-адрес или домен</string>
+    <string name="error_invalid_port">Порт должен быть от 1 до 65535</string>
+    <string name="error_empty_credentials">Введите пароль или API-токен</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">WrtGuard</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_controlled">С правилами</string>
+    <string name="filter_blocked">Заблокированы</string>
+    <string name="filter_online">Онлайн</string>
+    <string name="search_devices_hint">Поиск по имени, IP или MAC…</string>
+    <string name="no_devices">Устройства в сети не обнаружены</string>
+    <string name="online_label">В сети</string>
+    <string name="offline_label">Не в сети</string>
+    <string name="status_allowed">Активно</string>
+    <string name="status_active_blocked">Заблокировано</string>
+    <string name="status_schedule_blocked">Блок по расписанию</string>
+    <string name="status_quota_exceeded">Лимит исчерпан</string>
+    <string name="status_bonus">Бонус +%1$d мин</string>
+    <string name="status_paused">На паузе</string>
+    <string name="status_disabled">Отключено</string>
+    <string name="status_emergency">Экстр. блок</string>
+    <string name="status_uncontrolled">Без правил</string>
+    <string name="quota_progress">Использовано %1$s / Осталось %2$s</string>
+    <string name="quota_used_only">Сегодня использовано: %1$s (без лимита)</string>
+    <string name="bonus_remaining">Бонус: осталось %1$s</string>
+    <string name="bonus_30m">+30 мин</string>
+    <string name="bonus_1h">+1 ч</string>
+    <string name="bonus_custom">Другое…</string>
+    <string name="bonus_dialog_title">Продлить время (бонус)</string>
+    <string name="bonus_minutes_label">Минуты (1–1440)</string>
+    <string name="bonus_granted">Бонус +%1$d мин добавлен</string>
+    <string name="emergency_block_action">Мгновенный блок</string>
+    <string name="emergency_unblock_action">Снять блок</string>
+    <string name="pause_rules_action">Пауза</string>
+    <string name="resume_rules_action">Возобновить</string>
+    <string name="add_rule_for_device">Создать правило</string>
+    <string name="apply_preset_for_device">Применить пресет</string>
+    <string name="summary_controlled">Под контролем: %1$d</string>
+    <string name="summary_online">Онлайн: %1$d</string>
+    <string name="summary_blocked">Блок: %1$d</string>
+    <string name="device_rules_count">Правил: %1$d</string>
+
+    <!-- Rules & Presets & Groups -->
+    <string name="tab_rules">Правила</string>
+    <string name="tab_presets">Пресеты</string>
+    <string name="tab_groups">Группы</string>
+    <string name="new_rule">Новое правило</string>
+    <string name="edit_rule">Редактировать правило</string>
+    <string name="no_rules">Правила еще не созданы</string>
+    <string name="rule_name">Название правила</string>
+    <string name="rule_enabled">Правило включено</string>
+    <string name="target_type">Тип цели</string>
+    <string name="target_hostname">Имя устройства</string>
+    <string name="target_mac">MAC-адрес</string>
+    <string name="target_ip">IP / CIDR</string>
+    <string name="target_group">Группа устройств</string>
+    <string name="select_targets">Выберите устройства или введите вручную</string>
+    <string name="manual_target_hint">Добавить имя, MAC или IP…</string>
+    <string name="rule_type">Тип правила</string>
+    <string name="rule_type_full">Весь интернет</string>
+    <string name="rule_type_preset">Пресет</string>
+    <string name="rule_type_domain">Домены и URL</string>
+    <string name="rule_type_regex">Регулярные выражения</string>
+    <string name="rule_type_ip_port">IP / CIDR и порты</string>
+    <string name="domains_hint">Домены или URL (напр. youtube.com или https://tiktok.com)</string>
+    <string name="regexes_hint">Regex-шаблоны (напр. ^(.*\\.)?roblox\\.com$)</string>
+    <string name="ips_hint">IP или CIDR (напр. 91.108.4.0/22)</string>
+    <string name="ports_hint">Порты (напр. 443, tcp/8080, udp/50000-50100)</string>
+    <string name="select_presets">Выбранные пресеты</string>
+    <string name="schedules_title">Расписание блокировки</string>
+    <string name="add_schedule">Добавить интервал</string>
+    <string name="schedule_days">Дни недели</string>
+    <string name="schedule_start">Начало</string>
+    <string name="schedule_end">Конец</string>
+    <string name="daily_limit_title">Дневной лимит времени</string>
+    <string name="daily_limit_hours">Часы</string>
+    <string name="daily_limit_minutes">Минуты</string>
+    <string name="daily_limit_unlimited">0 = без лимита</string>
+    <string name="anti_bypass_title">Защита от обхода</string>
+    <string name="block_doh">Блокировать DNS-over-HTTPS (DoH)</string>
+    <string name="block_dot">Блокировать DNS-over-TLS (DoT)</string>
+    <string name="quic_policy">Блокировка QUIC (UDP 443)</string>
+    <string name="quic_blocked">Только заблокированные ресурсы</string>
+    <string name="quic_all">Весь QUIC для устройства</string>
+    <string name="quic_off">Отключена</string>
+    <string name="delete_rule_confirm_title">Удалить правило?</string>
+    <string name="delete_rule_confirm_msg">Удалить правило «%1$s»? Изменения сразу применятся на роутере.</string>
+    <string name="rule_saved">Правило сохранено</string>
+    <string name="rule_deleted">Правило удалено</string>
+
+    <!-- Validation Errors -->
+    <string name="val_rule_name">Название должно содержать от 1 до 80 символов</string>
+    <string name="val_empty_targets">Выберите или введите хотя бы одну цель</string>
+    <string name="val_invalid_mac">Некорректный MAC-адрес: %1$s</string>
+    <string name="val_invalid_ip">Некорректный IP или CIDR: %1$s</string>
+    <string name="val_invalid_domain">Некорректный домен или URL: %1$s</string>
+    <string name="val_invalid_regex">Ошибка синтаксиса regex: %1$s</string>
+    <string name="val_redos_regex">Небезопасный regex (риск ReDoS / вложенные квантификаторы): %1$s</string>
+    <string name="val_invalid_port">Некорректный порт: %1$s</string>
+    <string name="val_empty_content">Добавьте хотя бы один домен, regex, IP/порт или пресет</string>
+    <string name="val_schedule_days">Выберите хотя бы один день недели</string>
+    <string name="val_schedule_equal">Время начала и окончания не могут совпадать</string>
+    <string name="val_schedule_overlap">Временные интервалы расписания пересекаются</string>
+    <string name="val_daily_limit">Лимит должен быть от 0 до 1440 минут</string>
+
+    <!-- Presets & Groups -->
+    <string name="preset_categories">Категории ресурсов</string>
+    <string name="preset_scenarios">Готовые сценарии (в 1–2 касания)</string>
+    <string name="preset_custom">Пользовательские пресеты</string>
+    <string name="apply_to_device">Применить к устройству</string>
+    <string name="preset_applied">Пресет применен</string>
+    <string name="create_preset">Создать свой пресет</string>
+    <string name="edit_preset">Редактировать пресет</string>
+    <string name="preset_name_ru">Название (RU)</string>
+    <string name="preset_name_en">Название (EN)</string>
+    <string name="preset_desc_ru">Описание (RU)</string>
+    <string name="preset_desc_en">Описание (EN)</string>
+    <string name="new_group">Новая группа</string>
+    <string name="group_name">Название группы</string>
+    <string name="group_members">Участники группы</string>
+    <string name="no_groups">Группы устройств не созданы</string>
+    <string name="group_saved">Группа сохранена</string>
+    <string name="group_deleted">Группа удалена</string>
+
+    <!-- Days of week -->
+    <string name="day_1">Пн</string>
+    <string name="day_2">Вт</string>
+    <string name="day_3">Ср</string>
+    <string name="day_4">Чт</string>
+    <string name="day_5">Пт</string>
+    <string name="day_6">Сб</string>
+    <string name="day_7">Вс</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Статистика использования</string>
+    <string name="stats_today">Сегодня</string>
+    <string name="stats_yesterday">Вчера</string>
+    <string name="stats_7days">7 дней</string>
+    <string name="stats_all_time">Все</string>
+    <string name="stats_custom_dates">Период</string>
+    <string name="stats_total">Всего времени: %1$s</string>
+    <string name="stats_by_service">По сервисам</string>
+    <string name="stats_by_device">По устройствам</string>
+    <string name="stats_activity_log">Журнал активности</string>
+    <string name="stats_empty">Нет статистики за выбранный период</string>
+    <string name="stats_clear">Очистить статистику</string>
+    <string name="stats_clear_all">Очистить всю статистику</string>
+    <string name="stats_clear_device">Очистить по устройству</string>
+    <string name="stats_clear_older">Очистить старше N дней</string>
+    <string name="stats_reset_quotas">Также сбросить дневные квоты времени</string>
+    <string name="stats_days_label">Хранить дней</string>
+    <string name="stats_cleared">Статистика очищена</string>
+    <string name="stats_device_filter">Устройство: %1$s</string>
+    <string name="all_devices">Все устройства</string>
+
+    <!-- Settings & Updates -->
+    <string name="settings_title">Настройки</string>
+    <string name="section_router_profile">Профили роутеров</string>
+    <string name="active_router">Активный роутер</string>
+    <string name="add_router">Добавить роутер</string>
+    <string name="edit_router">Изменить подключение</string>
+    <string name="delete_router">Удалить профиль</string>
+    <string name="router_env_status">Среда роутера</string>
+    <string name="env_openwrt">OpenWrt %1$s (%2$s, %3$s)</string>
+    <string name="env_wrtguard_ver">WrtGuard v%1$s</string>
+    <string name="env_fw4_ok">nftables / fw4 активен</string>
+    <string name="env_forkop_detected">Обнаружен forkop (приоритеты совместимы)</string>
+    <string name="env_dnsmasq_ok">dnsmasq nftset активен</string>
+    <string name="env_dnsmasq_warn">dnsmasq-full с nftset не обнаружен</string>
+
+    <string name="section_app_prefs">Настройки приложения</string>
+    <string name="app_language">Язык интерфейса</string>
+    <string name="lang_system">Системный</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_en">English</string>
+    <string name="app_theme">Тема оформления</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Темная</string>
+    <string name="auto_refresh_interval">Автообновление статусов</string>
+    <string name="interval_off">Выкл</string>
+    <string name="interval_sec">%1$d сек</string>
+
+    <string name="section_router_settings">Настройки WrtGuard на роутере</string>
+    <string name="setting_global_enabled">Родительский контроль включен</string>
+    <string name="setting_dns_intercept">Перехват LAN DNS (порт 53)</string>
+    <string name="setting_forkop_compat">Совместимость с forkop</string>
+    <string name="setting_retention_days">Хранение статистики (дней)</string>
+    <string name="router_settings_saved">Настройки роутера сохранены</string>
+
+    <string name="section_updates">Обновления</string>
+    <string name="update_source">Способ обновления</string>
+    <string name="update_direct">Напрямую с GitHub</string>
+    <string name="update_mirror">Через зеркало (gh-proxy)</string>
+    <string name="update_proxy">Через прокси</string>
+    <string name="mirror_url_label">URL зеркала</string>
+    <string name="proxy_url_label">URL прокси (напр. socks5h://127.0.0.1:1080)</string>
+    <string name="check_router_update">Проверить обновление роутера</string>
+    <string name="apply_router_update">Обновить WrtGuard на роутере</string>
+    <string name="router_up_to_date">На роутере актуальная версия (v%1$s)</string>
+    <string name="router_update_available">Доступно обновление: v%1$s → v%2$s</string>
+    <string name="router_update_started">Обновление запущено в фоне. Лог: %1$s</string>
+
+    <string name="check_app_update">Проверить обновление Android-приложения</string>
+    <string name="app_version_info">Версия приложения: v%1$s</string>
+    <string name="app_up_to_date">Установлена актуальная версия (v%1$s)</string>
+    <string name="app_update_available">Доступен новый релиз: v%1$s</string>
+    <string name="open_release_page">Скачать APK</string>
+</resources>
