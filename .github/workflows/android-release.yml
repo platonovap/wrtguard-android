@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.validate.outputs.tag }}
+      version: ${{ steps.validate.outputs.version }}
       sha: ${{ steps.commit.outputs.sha }}
     steps:
       - name: Validate release tag
@@ -30,6 +31,7 @@ jobs:
             exit 1
           fi
           printf 'tag=%s\n' "$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          printf 'version=%s\n' "${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout release tag
         uses: actions/checkout@v4
@@ -46,6 +48,7 @@ jobs:
     uses: ./.github/workflows/android-ci.yml
     with:
       ref: ${{ needs.resolve-tag.outputs.sha }}
+      version_name: ${{ needs.resolve-tag.outputs.version }}
     secrets:
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
       WRTGUARD_KEYSTORE_PATH: ${{ secrets.WRTGUARD_KEYSTORE_PATH }}

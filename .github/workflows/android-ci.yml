@@ -10,6 +10,9 @@ on:
       ref:
         type: string
         required: false
+      version_name:
+        type: string
+        required: false
     secrets:
       KEYSTORE_BASE64:
         required: false
@@ -62,7 +65,11 @@ jobs:
             printf '%s' "$KEYSTORE_BASE64" | base64 -d > release.keystore
             export WRTGUARD_KEYSTORE_PATH="$PWD/release.keystore"
           fi
-          ./gradlew assembleRelease --no-daemon
+          GRADLE_ARGS=""
+          if [ -n "${{ inputs.version_name }}" ]; then
+            GRADLE_ARGS="-PversionName=${{ inputs.version_name }}"
+          fi
+          ./gradlew assembleRelease $GRADLE_ARGS --no-daemon
           rm -f release.keystore
 
       - name: Upload APK artifact

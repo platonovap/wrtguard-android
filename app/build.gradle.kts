@@ -13,8 +13,28 @@ android {
         applicationId = "com.wrtguard.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 100
-        versionName = "1.0.0"
+
+        val resolvedVersionName = (
+            providers.gradleProperty("versionName").orNull
+                ?: System.getenv("WRTGUARD_VERSION_NAME")
+                ?: "1.0.0"
+            ).removePrefix("v").trim().ifBlank { "1.0.0" }
+
+        val resolvedVersionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull()
+            ?: run {
+                val parts = Regex("""^(\d+)\.(\d+)\.(\d+)""").find(resolvedVersionName)?.groupValues
+                if (parts != null) {
+                    val major = parts[1].toIntOrNull() ?: 1
+                    val minor = parts[2].toIntOrNull() ?: 0
+                    val patch = parts[3].toIntOrNull() ?: 0
+                    major * 10000 + minor * 100 + patch
+                } else {
+                    100
+                }
+            }
+
+        versionCode = resolvedVersionCode
+        versionName = resolvedVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -61,6 +81,7 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             all { test ->
+                test.dependsOn(prepareRobolectricDeps)
                 test.systemProperty("robolectric.offline", "true")
                 test.systemProperty(
                     "robolectric.dependency.dir",
@@ -83,10 +104,11 @@ kotlin {
     }
 }
 
-val robolectricAndroidAll = configurations.create("robolectricAndroidAll")
+val robolectricSdk34 = configurations.create("robolectricSdk34")
+val robolectricSdk35 = configurations.create("robolectricSdk35")
 
 val prepareRobolectricDeps = tasks.register<Copy>("prepareRobolectricDeps") {
-    from(robolectricAndroidAll)
+    from(robolectricSdk34, robolectricSdk35)
     into(layout.buildDirectory.dir("robolectric-deps"))
 }
 
@@ -95,8 +117,8 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
-    robolectricAndroidAll("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
-    robolectricAndroidAll("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
+    robolectricSdk34("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+    robolectricSdk35("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity.compose)
