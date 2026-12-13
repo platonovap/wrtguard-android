@@ -90,3 +90,7 @@ Minimum SDK: Android 8.0 (API 26). Target SDK: API 36.
 ## CI and releases
 
 Pushes to `main` and pull requests run Android CI. Pushing a `v*` tag runs a separate release workflow, which runs the same tests and build before publishing the APK to GitHub Releases; the tagged commit must contain both workflows. To publish manually, open **Actions → Android Release → Run workflow** and enter an existing `v*` tag. The workflow builds the tagged commit and checks that the tag has not moved before publication.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
