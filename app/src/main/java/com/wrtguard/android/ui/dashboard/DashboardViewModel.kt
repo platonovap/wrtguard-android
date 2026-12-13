@@ -82,6 +82,7 @@ class DashboardViewModel(
     val snackbarMessage: SharedFlow<UiMessage> = _snackbarMessage.asSharedFlow()
 
     private var pollingJob: Job? = null
+    private var hasLoadedOnce: Boolean = false
 
     init {
         viewModelScope.launch {
@@ -90,7 +91,8 @@ class DashboardViewModel(
             }.collect { (profiles, active) ->
                 val changedProfile = _uiState.value.activeProfile?.id != active?.id
                 _uiState.update { it.copy(profiles = profiles, activeProfile = active) }
-                if (active != null && (changedProfile || _uiState.value.devices.isEmpty())) {
+                if (active != null && (changedProfile || !hasLoadedOnce)) {
+                    hasLoadedOnce = true
                     refresh(showLoading = true)
                 }
             }

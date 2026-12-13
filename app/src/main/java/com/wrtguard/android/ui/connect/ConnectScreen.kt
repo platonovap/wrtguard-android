@@ -53,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wrtguard.android.R
@@ -311,26 +312,14 @@ fun ConnectScreen(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                Row(
+                Column(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    OutlinedButton(
-                        onClick = viewModel::testConnection,
-                        enabled = !state.isTesting && !state.isSaving,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        if (state.isTesting) {
-                            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                            Spacer(modifier = Modifier.width(8.dp))
-                        }
-                        Text(stringResource(R.string.test_connection))
-                    }
-
                     Button(
                         onClick = viewModel::saveAndConnect,
                         enabled = !state.isTesting && !state.isSaving,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         if (state.isSaving) {
                             CircularProgressIndicator(
@@ -340,7 +329,27 @@ fun ConnectScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                         }
-                        Text(stringResource(R.string.save_and_connect))
+                        Text(
+                            text = stringResource(R.string.save_and_connect),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = viewModel::testConnection,
+                        enabled = !state.isTesting && !state.isSaving,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        if (state.isTesting) {
+                            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                            Spacer(modifier = Modifier.width(8.dp))
+                        }
+                        Text(
+                            text = stringResource(R.string.test_connection),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }

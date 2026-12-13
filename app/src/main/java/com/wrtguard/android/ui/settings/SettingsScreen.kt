@@ -112,18 +112,26 @@ fun SettingsScreen(
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
                                 text = stringResource(R.string.section_router_profile),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f),
                             )
-                            OutlinedButton(onClick = onAddRouter) {
+                            OutlinedButton(
+                                onClick = onAddRouter,
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                            ) {
                                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text(stringResource(R.string.add_router))
+                                Text(
+                                    text = stringResource(R.string.add),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
                             }
                         }
 
@@ -384,25 +392,28 @@ fun SettingsScreen(
                             )
                         }
 
-                        Row(
+                        FlowRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             OutlinedButton(
                                 onClick = viewModel::checkRouterUpdate,
                                 enabled = !state.isCheckingRouterUpdate && !state.isApplyingRouterUpdate,
-                                modifier = Modifier.weight(1f),
                             ) {
                                 if (state.isCheckingRouterUpdate) {
                                     CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                                     Spacer(modifier = Modifier.width(6.dp))
                                 }
-                                Text(stringResource(R.string.check_router_update))
+                                Text(
+                                    text = stringResource(R.string.check_router_update),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
                             }
                             Button(
                                 onClick = viewModel::applyRouterUpdate,
                                 enabled = !state.isApplyingRouterUpdate && !state.isCheckingRouterUpdate,
-                                modifier = Modifier.weight(1f),
                             ) {
                                 if (state.isApplyingRouterUpdate) {
                                     CircularProgressIndicator(
@@ -412,7 +423,11 @@ fun SettingsScreen(
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                 }
-                                Text(stringResource(R.string.apply_router_update))
+                                Text(
+                                    text = stringResource(R.string.apply_router_update),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
                             }
                         }
 
@@ -474,7 +489,7 @@ fun SettingsScreen(
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
                                 Text(
                                     text = if (appAvailable) {
@@ -494,7 +509,11 @@ fun SettingsScreen(
                                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl))
                                         context.startActivity(intent)
                                     }) {
-                                        Text(stringResource(R.string.open_release_page))
+                                        Text(
+                                            text = stringResource(R.string.open_release_page),
+                                            maxLines = 1,
+                                            softWrap = false,
+                                        )
                                     }
                                 }
                             }

@@ -59,6 +59,7 @@
     <string name="error_unauthorized">Authentication failed. Check password or API token.</string>
     <string name="error_api_disabled">HTTP API is disabled in WrtGuard settings on router.</string>
     <string name="error_timeout">Connection timed out.</string>
+    <string name="error_bad_gateway">Router returned 502 Bad Gateway (wrtguard-api CGI did not respond). Check wrtguard and uhttpd on the router.</string>
     <string name="error_network">Network error: %1$s</string>
     <string name="error_invalid_host">Enter a valid IP address or domain</string>
     <string name="error_invalid_port">Port must be between 1 and 65535</string>

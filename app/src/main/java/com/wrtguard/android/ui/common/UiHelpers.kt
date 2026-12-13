@@ -27,8 +27,12 @@ fun NetworkResult.Error.toUiMessage(): UiMessage {
         ErrorType.TIMEOUT -> UiMessage.Resource(R.string.error_timeout)
         ErrorType.UNREACHABLE -> UiMessage.Resource(R.string.offline_banner)
         ErrorType.VALIDATION, ErrorType.NOT_FOUND, ErrorType.UPSTREAM_ERROR -> {
-            if (message.isNotBlank()) UiMessage.Text(message)
-            else UiMessage.Resource(R.string.error_network, listOf(code ?: "HTTP"))
+            when {
+                type == ErrorType.UPSTREAM_ERROR && code == "BAD_GATEWAY" ->
+                    UiMessage.Resource(R.string.error_bad_gateway)
+                message.isNotBlank() -> UiMessage.Text(message)
+                else -> UiMessage.Resource(R.string.error_network, listOf(code ?: "HTTP"))
+            }
         }
         ErrorType.UNTRUSTED_CERT -> UiMessage.Text(message)
         ErrorType.UNKNOWN -> {

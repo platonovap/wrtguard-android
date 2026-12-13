@@ -144,9 +144,13 @@ fun OfflineBanner(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(12.dp))
             OutlinedButton(onClick = onRetry) {
-                Text(stringResource(R.string.retry))
+                Text(
+                    text = stringResource(R.string.retry),
+                    maxLines = 1,
+                    softWrap = false,
+                )
             }
         }
     }

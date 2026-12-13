@@ -278,12 +278,34 @@ class WrtGuardRepository(
             resp.code() == 502 -> ErrorType.UPSTREAM_ERROR
             else -> ErrorType.UNKNOWN
         }
+        val cleanMessage = parsed?.error?.takeIf { it.isNotBlank() }
+            ?: sanitizeRawErrorBody(raw).ifBlank { "HTTP ${resp.code()}" }
+        val resolvedCode = parsed?.code ?: if (resp.code() == 502 && looksLikeHtml(raw)) "BAD_GATEWAY" else null
         return NetworkResult.Error(
             type = type,
-            message = parsed?.error?.takeIf { it.isNotBlank() } ?: raw.ifBlank { "HTTP ${resp.code()}" },
+            message = cleanMessage,
             field = parsed?.field,
-            code = parsed?.code,
+            code = resolvedCode,
         )
+    }
+
+    private fun looksLikeHtml(raw: String): Boolean {
+        val t = raw.trimStart()
+        return t.startsWith("<") ||
+            t.contains("<html", ignoreCase = true) ||
+            t.contains("<h1>", ignoreCase = true)
+    }
+
+    private fun sanitizeRawErrorBody(raw: String): String {
+        if (raw.isBlank()) return ""
+        val stripped = if (looksLikeHtml(raw)) {
+            raw.replace(Regex("<[^>]*>"), " ")
+                .replace(Regex("\\s+"), " ")
+                .trim()
+        } else {
+            raw.trim()
+        }
+        return if (stripped.length > 240) stripped.take(240) + "…" else stripped
     }
 
     companion object {

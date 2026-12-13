@@ -431,12 +431,20 @@ private fun DeviceCard(
                     FilledTonalButton(onClick = onApplyPreset) {
                         Icon(Icons.Default.Shield, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.apply_preset_for_device))
+                        Text(
+                            text = stringResource(R.string.apply_preset_for_device),
+                            maxLines = 1,
+                            softWrap = false,
+                        )
                     }
                     OutlinedButton(onClick = onAddRule) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text(stringResource(R.string.add_rule_for_device))
+                        Text(
+                            text = stringResource(R.string.add_rule_for_device),
+                            maxLines = 1,
+                            softWrap = false,
+                        )
                     }
                 }
             } else {
@@ -454,15 +462,24 @@ private fun DeviceCard(
                     )
                 }
 
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     TextButton(onClick = onApplyPreset) {
-                        Text(stringResource(R.string.apply_preset_for_device))
+                        Text(
+                            text = stringResource(R.string.apply_preset_for_device),
+                            maxLines = 1,
+                            softWrap = false,
+                        )
                     }
                     TextButton(onClick = onAddRule) {
-                        Text(stringResource(R.string.add_rule_for_device))
+                        Text(
+                            text = stringResource(R.string.add_rule_for_device),
+                            maxLines = 1,
+                            softWrap = false,
+                        )
                     }
                 }
             }
@@ -527,14 +544,14 @@ private fun DeviceRuleRow(
                 enabled = !isBusy,
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
             ) {
-                Text(stringResource(R.string.bonus_30m))
+                Text(stringResource(R.string.bonus_30m), maxLines = 1, softWrap = false)
             }
             FilledTonalButton(
                 onClick = { onGrantBonus(60) },
                 enabled = !isBusy,
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
             ) {
-                Text(stringResource(R.string.bonus_1h))
+                Text(stringResource(R.string.bonus_1h), maxLines = 1, softWrap = false)
             }
             OutlinedButton(
                 onClick = onOpenCustomBonus,
@@ -543,7 +560,7 @@ private fun DeviceRuleRow(
             ) {
                 Icon(Icons.Default.MoreTime, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(stringResource(R.string.bonus_custom))
+                Text(stringResource(R.string.bonus_custom), maxLines = 1, softWrap = false)
             }
             OutlinedButton(
                 onClick = { onTogglePause(!rule.paused) },
@@ -557,9 +574,11 @@ private fun DeviceRuleRow(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    stringResource(
+                    text = stringResource(
                         if (rule.paused) R.string.resume_rules_action else R.string.pause_rules_action,
                     ),
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
             OutlinedButton(
@@ -579,6 +598,8 @@ private fun DeviceRuleRow(
                         if (isEmergency) R.string.emergency_unblock_action else R.string.emergency_block_action,
                     ),
                     color = if (isEmergency) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
         }

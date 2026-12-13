@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -20,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Refresh
@@ -28,7 +30,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -44,6 +45,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -62,7 +64,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wrtguard.android.R
 import com.wrtguard.android.ui.common.formatDuration
@@ -92,29 +97,51 @@ fun StatsScreen(viewModel: StatsViewModel) {
 
     if (showDatePicker) {
         val pickerState = rememberDateRangePickerState()
-        DatePickerDialog(
+        Dialog(
             onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                Button(
-                    enabled = pickerState.selectedStartDateMillis != null,
-                    onClick = {
-                        val fmt = DateTimeFormatter.ISO_LOCAL_DATE
-                        val startMillis = pickerState.selectedStartDateMillis ?: return@Button
-                        val endMillis = pickerState.selectedEndDateMillis ?: startMillis
-                        val from = Instant.ofEpochMilli(startMillis).atZone(ZoneOffset.UTC).toLocalDate().format(fmt)
-                        val to = Instant.ofEpochMilli(endMillis).atZone(ZoneOffset.UTC).toLocalDate().format(fmt)
-                        showDatePicker = false
-                        viewModel.onCustomDatesChange(from, to)
-                    },
-                ) {
-                    Text(stringResource(R.string.apply))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.cancel)) }
-            },
+            properties = DialogProperties(usePlatformDefaultWidth = false),
         ) {
-            DateRangePicker(state = pickerState, modifier = Modifier.height(420.dp))
+            Surface(modifier = Modifier.fillMaxSize()) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        IconButton(onClick = { showDatePicker = false }) {
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.cancel))
+                        }
+                        Text(
+                            text = stringResource(R.string.stats_custom_dates),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        TextButton(
+                            enabled = pickerState.selectedStartDateMillis != null,
+                            onClick = {
+                                val fmt = DateTimeFormatter.ISO_LOCAL_DATE
+                                val startMillis = pickerState.selectedStartDateMillis ?: return@TextButton
+                                val endMillis = pickerState.selectedEndDateMillis ?: startMillis
+                                val from = Instant.ofEpochMilli(startMillis).atZone(ZoneOffset.UTC).toLocalDate().format(fmt)
+                                val to = Instant.ofEpochMilli(endMillis).atZone(ZoneOffset.UTC).toLocalDate().format(fmt)
+                                showDatePicker = false
+                                viewModel.onCustomDatesChange(from, to)
+                            },
+                        ) {
+                            Text(stringResource(R.string.apply), maxLines = 1, softWrap = false)
+                        }
+                    }
+                    DateRangePicker(
+                        state = pickerState,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                    )
+                }
+            }
         }
     }
 
@@ -214,10 +241,17 @@ fun StatsScreen(viewModel: StatsViewModel) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box {
-                        OutlinedButton(onClick = { deviceMenuExpanded = true }) {
+                        OutlinedButton(
+                            onClick = { deviceMenuExpanded = true },
+                            modifier = Modifier.widthIn(max = 180.dp),
+                        ) {
                             Icon(Icons.Default.FilterList, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.size(6.dp))
-                            Text(state.selectedDevice ?: stringResource(R.string.all_devices))
+                            Text(
+                                text = state.selectedDevice ?: stringResource(R.string.all_devices),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                         DropdownMenu(
                             expanded = deviceMenuExpanded,

@@ -145,4 +145,19 @@ class WrtGuardRepositoryTest {
             WrtGuardRepository.buildGitHubReleaseUrl("https://gh-proxy.com/https://github.com"),
         )
     }
+
+    @Test
+    fun `strips html tags and marks uhttpd 502 Bad Gateway cleanly`() = runTest {
+        server.enqueue(
+            MockResponse().setResponseCode(502)
+                .setBody("<h1>Bad Gateway</h1>The process did not produce any response"),
+        )
+
+        val res = repository.getDevices()
+        assertTrue(res is NetworkResult.Error)
+        val err = res as NetworkResult.Error
+        assertEquals(ErrorType.UPSTREAM_ERROR, err.type)
+        assertEquals("BAD_GATEWAY", err.code)
+        assertTrue(!err.message.contains("<h1>"))
+    }
 }

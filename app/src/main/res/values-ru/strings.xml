@@ -59,6 +59,7 @@
     <string name="error_unauthorized">Ошибка авторизации. Проверьте пароль или API-токен.</string>
     <string name="error_api_disabled">HTTP API отключен в настройках WrtGuard на роутере.</string>
     <string name="error_timeout">Превышено время ожидания ответа от роутера.</string>
+    <string name="error_bad_gateway">Роутер вернул ошибку 502 Bad Gateway (CGI-скрипт wrtguard-api не ответил). Проверьте работу wrtguard и uhttpd на роутере.</string>
     <string name="error_network">Ошибка сети: %1$s</string>
     <string name="error_invalid_host">Укажите корректный IP-адрес или домен</string>
     <string name="error_invalid_port">Порт должен быть от 1 до 65535</string>
