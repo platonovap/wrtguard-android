@@ -14,18 +14,24 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Article
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -45,23 +51,32 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wrtguard.android.BuildConfig
 import com.wrtguard.android.R
 import com.wrtguard.android.data.remote.dto.SystemSettingsUpdateDto
 import com.wrtguard.android.domain.model.AppLanguage
 import com.wrtguard.android.domain.model.AppThemeMode
+import com.wrtguard.android.ui.components.OfflineBanner
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -74,12 +89,24 @@ fun SettingsScreen(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val listState = rememberLazyListState()
+    var showLogsDialog by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.refreshSystemStatus()
         viewModel.snackbarMessage.collect { msg ->
             snackbarHostState.showSnackbar(msg.resolve(context))
         }
+    }
+
+    if (showLogsDialog) {
+        LogsViewerDialog(
+            state = state,
+            onDismiss = { showLogsDialog = false },
+            onRefresh = { viewModel.loadLogs() },
+            onSelectLevel = { lvl -> viewModel.loadLogs(level = lvl) },
+            onSelectLines = { cnt -> viewModel.loadLogs(lines = cnt) },
+            onClearLogs = viewModel::clearLogs,
+        )
     }
 
     Scaffold(
@@ -288,6 +315,72 @@ fun SettingsScreen(
                                         label = { Text(stringResource(R.string.stats_kb_value, kb)) },
                                     )
                                 }
+                            }
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                            Text(
+                                text = stringResource(R.string.setting_log_level),
+                                style = MaterialTheme.typography.labelLarge,
+                            )
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                listOf(
+                                    "off" to R.string.log_level_off,
+                                    "error" to R.string.log_level_error,
+                                    "warn" to R.string.log_level_warn,
+                                    "info" to R.string.log_level_info,
+                                    "debug" to R.string.log_level_debug,
+                                ).forEach { (lvl, labelRes) ->
+                                    FilterChip(
+                                        selected = s.logLevel == lvl,
+                                        enabled = !state.isSavingRouterSettings,
+                                        onClick = {
+                                            viewModel.updateRouterSettings(SystemSettingsUpdateDto(logLevel = lvl))
+                                        },
+                                        label = { Text(stringResource(labelRes)) },
+                                    )
+                                }
+                            }
+                            Text(
+                                text = stringResource(R.string.setting_log_max_kb, s.logMaxKb),
+                                style = MaterialTheme.typography.labelLarge,
+                            )
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                listOf(64, 128, 256, 512, 1024).forEach { kb ->
+                                    FilterChip(
+                                        selected = s.logMaxKb == kb,
+                                        enabled = !state.isSavingRouterSettings,
+                                        onClick = {
+                                            viewModel.updateRouterSettings(SystemSettingsUpdateDto(logMaxKb = kb))
+                                        },
+                                        label = { Text(stringResource(R.string.stats_kb_value, kb)) },
+                                    )
+                                }
+                            }
+                            Text(
+                                text = stringResource(R.string.setting_log_rotate_count, s.logRotateCount),
+                                style = MaterialTheme.typography.labelLarge,
+                            )
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                listOf(0, 1, 3, 5).forEach { cnt ->
+                                    FilterChip(
+                                        selected = s.logRotateCount == cnt,
+                                        enabled = !state.isSavingRouterSettings,
+                                        onClick = {
+                                            viewModel.updateRouterSettings(SystemSettingsUpdateDto(logRotateCount = cnt))
+                                        },
+                                        label = { Text(cnt.toString()) },
+                                    )
+                                }
+                            }
+                            FilledTonalButton(
+                                onClick = {
+                                    showLogsDialog = true
+                                    viewModel.loadLogs()
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Icon(Icons.Default.Article, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(stringResource(R.string.view_router_logs))
                             }
                         }
                     }
@@ -574,5 +667,185 @@ private fun SettingSwitchRow(
     ) {
         Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         Switch(checked = checked, enabled = enabled, onCheckedChange = onCheckedChange)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun LogsViewerDialog(
+    state: SettingsUiState,
+    onDismiss: () -> Unit,
+    onRefresh: () -> Unit,
+    onSelectLevel: (String?) -> Unit,
+    onSelectLines: (Int) -> Unit,
+    onClearLogs: () -> Unit,
+) {
+    val context = LocalContext.current
+    var showClearConfirm by rememberSaveable { mutableStateOf(false) }
+
+    if (showClearConfirm) {
+        AlertDialog(
+            onDismissRequest = { showClearConfirm = false },
+            title = { Text(stringResource(R.string.logs_clear_confirm_title)) },
+            text = { Text(stringResource(R.string.logs_clear_confirm_msg)) },
+            confirmButton = {
+                Button(onClick = {
+                    showClearConfirm = false
+                    onClearLogs()
+                }) {
+                    Text(stringResource(R.string.logs_clear))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showClearConfirm = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .systemBarsPadding(),
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = stringResource(R.string.logs_title),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onDismiss) {
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.cancel))
+                        }
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = { showClearConfirm = true },
+                            enabled = !state.isLoadingLogs && !state.isClearingLogs,
+                        ) {
+                            Icon(Icons.Default.DeleteSweep, contentDescription = stringResource(R.string.logs_clear))
+                        }
+                        IconButton(
+                            onClick = onRefresh,
+                            enabled = !state.isLoadingLogs,
+                        ) {
+                            Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.refresh))
+                        }
+                    },
+                )
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf<Pair<String?, Int>>(
+                            null to R.string.logs_filter_all,
+                            "error" to R.string.log_level_error,
+                            "warn" to R.string.log_level_warn,
+                            "info" to R.string.log_level_info,
+                            "debug" to R.string.log_level_debug,
+                        ).forEach { (lvl, labelRes) ->
+                            FilterChip(
+                                selected = state.logsLevelFilter == lvl,
+                                enabled = !state.isLoadingLogs,
+                                onClick = { onSelectLevel(lvl) },
+                                label = { Text(stringResource(labelRes)) },
+                            )
+                        }
+                    }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(100, 200, 500, 1000).forEach { cnt ->
+                            FilterChip(
+                                selected = state.logsLinesLimit == cnt,
+                                enabled = !state.isLoadingLogs,
+                                onClick = { onSelectLines(cnt) },
+                                label = { Text(stringResource(R.string.logs_lines_chip, cnt)) },
+                            )
+                        }
+                    }
+                    state.logs?.let { logs ->
+                        Text(
+                            text = stringResource(
+                                R.string.logs_meta_info,
+                                logs.logFile.ifBlank { "/tmp/wrtguard/wrtguard.log" },
+                                logs.sizeBytes,
+                                logs.totalLines,
+                                logs.rotatedFiles.size,
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+
+                HorizontalDivider()
+
+                state.logsError?.let { err ->
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        OfflineBanner(
+                            message = err.resolve(context),
+                            onRetry = onRefresh,
+                        )
+                    }
+                }
+
+                if (state.isLoadingLogs && state.logs == null) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(24.dp),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                } else {
+                    val lines = state.logs?.lines.orEmpty()
+                    if (lines.isEmpty()) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(24.dp),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.logs_empty),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    } else {
+                        LazyColumn(
+                            contentPadding = PaddingValues(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxSize(),
+                        ) {
+                            items(lines) { line ->
+                                Text(
+                                    text = line,
+                                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }

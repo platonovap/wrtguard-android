@@ -165,6 +165,15 @@ class WrtGuardRepository(
     ): NetworkResult<UpdateApplyResponseDto> =
         callAuthenticated { api -> api.applyRouterUpdate(UpdateApplyRequestDto(mirror, proxy, version)) }
 
+    suspend fun getLogs(
+        lines: Int? = null,
+        level: String? = null,
+    ): NetworkResult<LogsResponseDto> =
+        callAuthenticated { api -> api.getLogs(lines, level) }
+
+    suspend fun clearLogs(): NetworkResult<SimpleOkResponseDto> =
+        callAuthenticated { api -> api.clearLogs() }
+
     suspend fun checkAndroidAppUpdate(mirrorUrl: String): NetworkResult<GitHubReleaseDto> {
         val url = buildGitHubReleaseUrl(mirrorUrl)
         return executeRaw { gitHubApi.getLatestRelease(url) }

@@ -8,6 +8,7 @@ import com.wrtguard.android.BuildConfig
 import com.wrtguard.android.R
 import com.wrtguard.android.data.local.ProfileStorage
 import com.wrtguard.android.data.remote.dto.GitHubReleaseDto
+import com.wrtguard.android.data.remote.dto.LogsResponseDto
 import com.wrtguard.android.data.remote.dto.SystemSettingsUpdateDto
 import com.wrtguard.android.data.remote.dto.SystemStatusResponseDto
 import com.wrtguard.android.data.remote.dto.UpdateCheckResponseDto
@@ -52,6 +53,12 @@ data class SettingsUiState(
     val isCheckingAppUpdate: Boolean = false,
     val appUpdateRelease: GitHubReleaseDto? = null,
     val appUpdateAvailable: Boolean? = null,
+    val logs: LogsResponseDto? = null,
+    val isLoadingLogs: Boolean = false,
+    val isClearingLogs: Boolean = false,
+    val logsError: UiMessage? = null,
+    val logsLinesLimit: Int = 200,
+    val logsLevelFilter: String? = null,
 )
 
 class SettingsViewModel(
@@ -241,6 +248,58 @@ class SettingsViewModel(
                 }
                 is NetworkResult.Error -> {
                     _uiState.update { it.copy(isCheckingAppUpdate = false) }
+                    _snackbarMessage.emit(res.toUiMessage())
+                }
+            }
+        }
+    }
+
+    fun loadLogs(
+        lines: Int = _uiState.value.logsLinesLimit,
+        level: String? = _uiState.value.logsLevelFilter,
+    ) {
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isLoadingLogs = true,
+                    logsError = null,
+                    logsLinesLimit = lines,
+                    logsLevelFilter = level,
+                )
+            }
+            when (val res = repository.getLogs(lines = lines, level = level)) {
+                is NetworkResult.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoadingLogs = false,
+                            logs = res.data,
+                            logsError = null,
+                        )
+                    }
+                }
+                is NetworkResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoadingLogs = false,
+                            logsError = res.toUiMessage(),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun clearLogs() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isClearingLogs = true) }
+            when (val res = repository.clearLogs()) {
+                is NetworkResult.Success -> {
+                    _uiState.update { it.copy(isClearingLogs = false) }
+                    _snackbarMessage.emit(UiMessage.Resource(R.string.logs_cleared))
+                    loadLogs()
+                }
+                is NetworkResult.Error -> {
+                    _uiState.update { it.copy(isClearingLogs = false) }
                     _snackbarMessage.emit(res.toUiMessage())
                 }
             }

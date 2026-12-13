@@ -160,4 +160,50 @@ class WrtGuardRepositoryTest {
         assertEquals("BAD_GATEWAY", err.code)
         assertTrue(!err.message.contains("<h1>"))
     }
+
+    @Test
+    fun `fetches logs with query parameters and clears logs`() = runTest {
+        server.enqueue(
+            MockResponse().setResponseCode(200).setBody(
+                """
+                {
+                  "ok": true,
+                  "log_file": "/tmp/wrtguard/wrtguard.log",
+                  "log_level": "debug",
+                  "log_max_kb": 512,
+                  "log_rotate_count": 3,
+                  "size_bytes": 1024,
+                  "total_lines": 1,
+                  "lines": ["2026-12-13 14:00:00 [INFO] [daemon] Starting wrtguard daemon"],
+                  "rotated_files": ["/tmp/wrtguard/wrtguard.log.1"]
+                }
+                """.trimIndent(),
+            ),
+        )
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""{"ok":true}"""))
+
+        val logsRes = repository.getLogs(lines = 100, level = "info")
+        assertTrue(logsRes is NetworkResult.Success)
+        val logs = (logsRes as NetworkResult.Success).data
+        assertEquals("/tmp/wrtguard/wrtguard.log", logs.logFile)
+        assertEquals("debug", logs.logLevel)
+        assertEquals(512, logs.logMaxKb)
+        assertEquals(3, logs.logRotateCount)
+        assertEquals(1024L, logs.sizeBytes)
+        assertEquals(1, logs.totalLines)
+        assertEquals(1, logs.lines.size)
+        assertEquals(1, logs.rotatedFiles.size)
+
+        val getReq = server.takeRequest()
+        assertEquals("GET", getReq.method)
+        assertEquals("/cgi-bin/wrtguard-api/v1/logs?lines=100&level=info", getReq.path)
+
+        val clearRes = repository.clearLogs()
+        assertTrue(clearRes is NetworkResult.Success)
+        assertTrue((clearRes as NetworkResult.Success).data.ok)
+
+        val delReq = server.takeRequest()
+        assertEquals("DELETE", delReq.method)
+        assertEquals("/cgi-bin/wrtguard-api/v1/logs", delReq.path)
+    }
 }

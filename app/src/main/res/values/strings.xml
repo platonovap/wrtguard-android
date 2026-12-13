@@ -272,4 +272,24 @@
     <string name="app_up_to_date">Android app is up to date (v%1$s)</string>
     <string name="app_update_available">New Android release: v%1$s</string>
     <string name="open_release_page">Download APK</string>
+
+    <!-- Logs -->
+    <string name="setting_log_level">Log level</string>
+    <string name="log_level_off">Off</string>
+    <string name="log_level_error">Error</string>
+    <string name="log_level_warn">Warn</string>
+    <string name="log_level_info">Info</string>
+    <string name="log_level_debug">Debug</string>
+    <string name="setting_log_max_kb">Max log size: %1$d KB</string>
+    <string name="setting_log_rotate_count">Rotated log files: %1$d</string>
+    <string name="view_router_logs">Router Logs</string>
+    <string name="logs_title">Router Logs</string>
+    <string name="logs_clear">Clear Logs</string>
+    <string name="logs_clear_confirm_title">Clear router logs?</string>
+    <string name="logs_clear_confirm_msg">Active and rotated log files in /tmp/wrtguard/ will be cleared.</string>
+    <string name="logs_cleared">Router logs cleared</string>
+    <string name="logs_empty">No log entries</string>
+    <string name="logs_filter_all">All</string>
+    <string name="logs_lines_chip">%1$d lines</string>
+    <string name="logs_meta_info">%1$s • %2$d bytes • %3$d lines (rotated: %4$d)</string>
 </resources>

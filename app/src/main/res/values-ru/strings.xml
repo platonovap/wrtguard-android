@@ -272,4 +272,24 @@
     <string name="app_up_to_date">Установлена актуальная версия (v%1$s)</string>
     <string name="app_update_available">Доступен новый релиз: v%1$s</string>
     <string name="open_release_page">Скачать APK</string>
+
+    <!-- Logs -->
+    <string name="setting_log_level">Уровень логирования</string>
+    <string name="log_level_off">Выкл</string>
+    <string name="log_level_error">Error</string>
+    <string name="log_level_warn">Warn</string>
+    <string name="log_level_info">Info</string>
+    <string name="log_level_debug">Debug</string>
+    <string name="setting_log_max_kb">Макс. размер лога: %1$d КБ</string>
+    <string name="setting_log_rotate_count">Хранить архивов ротации: %1$d</string>
+    <string name="view_router_logs">Логи роутера</string>
+    <string name="logs_title">Логи роутера</string>
+    <string name="logs_clear">Очистить логи</string>
+    <string name="logs_clear_confirm_title">Очистить логи роутера?</string>
+    <string name="logs_clear_confirm_msg">Активный и ротированные файлы логов в /tmp/wrtguard/ будут очищены.</string>
+    <string name="logs_cleared">Логи роутера очищены</string>
+    <string name="logs_empty">Записи логов отсутствуют</string>
+    <string name="logs_filter_all">Все</string>
+    <string name="logs_lines_chip">%1$d строк</string>
+    <string name="logs_meta_info">%1$s • %2$d байт • %3$d строк (архивов: %4$d)</string>
 </resources>

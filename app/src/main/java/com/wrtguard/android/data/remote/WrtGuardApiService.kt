@@ -88,4 +88,13 @@ interface WrtGuardApiService {
 
     @POST("cgi-bin/wrtguard-api/v1/system/update/apply")
     suspend fun applyRouterUpdate(@Body request: UpdateApplyRequestDto): Response<UpdateApplyResponseDto>
+
+    @GET("cgi-bin/wrtguard-api/v1/logs")
+    suspend fun getLogs(
+        @Query("lines") lines: Int? = null,
+        @Query("level") level: String? = null,
+    ): Response<LogsResponseDto>
+
+    @DELETE("cgi-bin/wrtguard-api/v1/logs")
+    suspend fun clearLogs(): Response<SimpleOkResponseDto>
 }

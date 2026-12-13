@@ -338,6 +338,9 @@ data class SystemSettingsDto(
     @SerialName("update_mirror") val updateMirror: String = "https://gh-proxy.com/https://github.com",
     @SerialName("update_proxy") val updateProxy: String = "",
     @SerialName("lan_iface") val lanIface: String = "br-lan",
+    @SerialName("log_level") val logLevel: String = "info",
+    @SerialName("log_max_kb") val logMaxKb: Int = 256,
+    @SerialName("log_rotate_count") val logRotateCount: Int = 3,
 )
 
 @Serializable
@@ -355,6 +358,9 @@ data class SystemSettingsUpdateDto(
     @SerialName("forkop_compat") val forkopCompat: Boolean? = null,
     @SerialName("update_mirror") val updateMirror: String? = null,
     @SerialName("update_proxy") val updateProxy: String? = null,
+    @SerialName("log_level") val logLevel: String? = null,
+    @SerialName("log_max_kb") val logMaxKb: Int? = null,
+    @SerialName("log_rotate_count") val logRotateCount: Int? = null,
 )
 
 @Serializable
@@ -410,6 +416,19 @@ data class UpdateApplyResponseDto(
     val started: Boolean = false,
     @SerialName("log_path") val logPath: String = "/tmp/wrtguard/update.log",
     val error: String? = null,
+)
+
+@Serializable
+data class LogsResponseDto(
+    val ok: Boolean = false,
+    @SerialName("log_file") val logFile: String = "",
+    @SerialName("log_level") val logLevel: String = "info",
+    @SerialName("log_max_kb") val logMaxKb: Int = 256,
+    @SerialName("log_rotate_count") val logRotateCount: Int = 3,
+    @SerialName("size_bytes") val sizeBytes: Long = 0L,
+    @SerialName("total_lines") val totalLines: Int = 0,
+    val lines: List<String> = emptyList(),
+    @SerialName("rotated_files") val rotatedFiles: List<String> = emptyList(),
 )
 
 @Serializable
