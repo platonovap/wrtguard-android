@@ -149,6 +149,9 @@ class WrtGuardRepository(
     suspend fun clearStats(request: StatsClearRequestDto): NetworkResult<SimpleOkResponseDto> =
         callAuthenticated { api -> api.clearStats(request) }
 
+    suspend fun flushStats(): NetworkResult<StatsFlushResponseDto> =
+        callAuthenticated { api -> api.flushStats() }
+
     suspend fun getSystemStatus(): NetworkResult<SystemStatusResponseDto> =
         callAuthenticated { api -> api.getSystemStatus() }
 

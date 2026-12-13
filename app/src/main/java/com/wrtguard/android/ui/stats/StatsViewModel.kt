@@ -41,6 +41,7 @@ data class StatsUiState(
     val byService: List<Pair<String, Long>> = emptyList(),
     val byDevice: List<Pair<String, Long>> = emptyList(),
     val isLoading: Boolean = false,
+    val isFlushing: Boolean = false,
     val errorMessage: UiMessage? = null,
 )
 
@@ -146,6 +147,23 @@ class StatsViewModel(
                     refresh()
                 }
                 is NetworkResult.Error -> _snackbarMessage.emit(res.toUiMessage())
+            }
+        }
+    }
+
+    fun flushStats() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isFlushing = true) }
+            when (val res = repository.flushStats()) {
+                is NetworkResult.Success -> {
+                    _uiState.update { it.copy(isFlushing = false) }
+                    _snackbarMessage.emit(UiMessage.Resource(R.string.stats_flushed))
+                    refresh()
+                }
+                is NetworkResult.Error -> {
+                    _uiState.update { it.copy(isFlushing = false) }
+                    _snackbarMessage.emit(res.toUiMessage())
+                }
             }
         }
     }

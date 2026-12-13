@@ -214,6 +214,8 @@
     <string name="stats_reset_quotas">Также сбросить дневные квоты времени</string>
     <string name="stats_days_label">Хранить дней</string>
     <string name="stats_cleared">Статистика очищена</string>
+    <string name="stats_flush">Сбросить на flash</string>
+    <string name="stats_flushed">Статистика сохранена на flash</string>
     <string name="stats_device_filter">Устройство: %1$s</string>
     <string name="all_devices">Все устройства</string>
 

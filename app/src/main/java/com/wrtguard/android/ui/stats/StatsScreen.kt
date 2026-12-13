@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -161,6 +162,15 @@ fun StatsScreen(viewModel: StatsViewModel) {
             TopAppBar(
                 title = { Text(stringResource(R.string.stats_title)) },
                 actions = {
+                    IconButton(
+                        onClick = viewModel::flushStats,
+                        enabled = !state.isFlushing && !state.isLoading,
+                    ) {
+                        Icon(
+                            Icons.Default.Save,
+                            contentDescription = stringResource(R.string.stats_flush),
+                        )
+                    }
                     IconButton(onClick = { showClearDialog = true }) {
                         Icon(
                             Icons.Default.DeleteSweep,

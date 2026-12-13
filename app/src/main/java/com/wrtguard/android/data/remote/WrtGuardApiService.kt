@@ -77,6 +77,9 @@ interface WrtGuardApiService {
     @POST("cgi-bin/wrtguard-api/v1/stats/clear")
     suspend fun clearStats(@Body request: StatsClearRequestDto): Response<SimpleOkResponseDto>
 
+    @POST("cgi-bin/wrtguard-api/v1/stats/flush")
+    suspend fun flushStats(): Response<StatsFlushResponseDto>
+
     @GET("cgi-bin/wrtguard-api/v1/system/status")
     suspend fun getSystemStatus(): Response<SystemStatusResponseDto>
 

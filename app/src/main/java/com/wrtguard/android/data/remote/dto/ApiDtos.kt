@@ -320,6 +320,14 @@ data class SimpleOkResponseDto(
 )
 
 @Serializable
+data class StatsFlushResponseDto(
+    val ok: Boolean = false,
+    val flushed: Boolean = false,
+    val error: String? = null,
+    val code: String? = null,
+)
+
+@Serializable
 data class SystemSettingsDto(
     val enabled: Boolean = true,
     val lang: String = "ru",

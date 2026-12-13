@@ -206,4 +206,19 @@ class WrtGuardRepositoryTest {
         assertEquals("DELETE", delReq.method)
         assertEquals("/cgi-bin/wrtguard-api/v1/logs", delReq.path)
     }
+
+    @Test
+    fun `flushes live stats to flash`() = runTest {
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""{"ok":true,"flushed":true}"""))
+
+        val res = repository.flushStats()
+        assertTrue(res is NetworkResult.Success)
+        val data = (res as NetworkResult.Success).data
+        assertTrue(data.ok)
+        assertTrue(data.flushed)
+
+        val req = server.takeRequest()
+        assertEquals("POST", req.method)
+        assertEquals("/cgi-bin/wrtguard-api/v1/stats/flush", req.path)
+    }
 }

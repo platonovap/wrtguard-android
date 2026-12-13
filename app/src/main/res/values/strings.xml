@@ -214,6 +214,8 @@
     <string name="stats_reset_quotas">Also reset today\'s time quotas</string>
     <string name="stats_days_label">Days to keep</string>
     <string name="stats_cleared">Statistics cleared</string>
+    <string name="stats_flush">Flush to flash</string>
+    <string name="stats_flushed">Statistics flushed to flash</string>
     <string name="stats_device_filter">Device: %1$s</string>
     <string name="all_devices">All devices</string>
 
