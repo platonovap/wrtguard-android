@@ -60,6 +60,13 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            all { test ->
+                test.systemProperty("robolectric.offline", "true")
+                test.systemProperty(
+                    "robolectric.dependency.dir",
+                    layout.buildDirectory.dir("robolectric-deps").get().asFile.absolutePath,
+                )
+            }
         }
     }
 
@@ -76,7 +83,20 @@ kotlin {
     }
 }
 
+val robolectricAndroidAll = configurations.create("robolectricAndroidAll")
+
+val prepareRobolectricDeps = tasks.register<Copy>("prepareRobolectricDeps") {
+    from(robolectricAndroidAll)
+    into(layout.buildDirectory.dir("robolectric-deps"))
+}
+
+tasks.withType<Test>().configureEach {
+    dependsOn(prepareRobolectricDeps)
+}
+
 dependencies {
+    robolectricAndroidAll("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+    robolectricAndroidAll("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity.compose)

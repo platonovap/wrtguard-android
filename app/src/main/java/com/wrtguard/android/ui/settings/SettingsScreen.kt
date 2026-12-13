@@ -272,6 +272,23 @@ fun SettingsScreen(
                                     viewModel.updateRouterSettings(SystemSettingsUpdateDto(forkopCompat = it))
                                 },
                             )
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                            Text(
+                                text = stringResource(R.string.setting_stats_max_kb, s.statsMaxKb),
+                                style = MaterialTheme.typography.labelLarge,
+                            )
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                listOf(256, 512, 1024, 2048, 4096).forEach { kb ->
+                                    FilterChip(
+                                        selected = s.statsMaxKb == kb,
+                                        enabled = !state.isSavingRouterSettings,
+                                        onClick = {
+                                            viewModel.updateRouterSettings(SystemSettingsUpdateDto(statsMaxKb = kb))
+                                        },
+                                        label = { Text(stringResource(R.string.stats_kb_value, kb)) },
+                                    )
+                                }
+                            }
                         }
                     }
                 }

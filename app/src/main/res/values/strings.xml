@@ -248,6 +248,8 @@
     <string name="section_router_settings">Router WrtGuard Settings</string>
     <string name="setting_global_enabled">Parental control active</string>
     <string name="setting_dns_intercept">Intercept LAN DNS (port 53)</string>
+    <string name="setting_stats_max_kb">Max flash stats size: %1$d KB</string>
+    <string name="stats_kb_value">%1$d KB</string>
     <string name="setting_forkop_compat">forkop compatibility mode</string>
     <string name="setting_retention_days">Stats retention (days)</string>
     <string name="router_settings_saved">Router settings saved</string>

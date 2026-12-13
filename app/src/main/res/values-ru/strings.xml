@@ -248,6 +248,8 @@
     <string name="section_router_settings">Настройки WrtGuard на роутере</string>
     <string name="setting_global_enabled">Родительский контроль включен</string>
     <string name="setting_dns_intercept">Перехват LAN DNS (порт 53)</string>
+    <string name="setting_stats_max_kb">Макс. размер статистики на flash: %1$d КБ</string>
+    <string name="stats_kb_value">%1$d КБ</string>
     <string name="setting_forkop_compat">Совместимость с forkop</string>
     <string name="setting_retention_days">Хранение статистики (дней)</string>
     <string name="router_settings_saved">Настройки роутера сохранены</string>
